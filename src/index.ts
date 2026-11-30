@@ -231,7 +231,11 @@ const plugin: JupyterFrontEndPlugin<void> = {
             cell.model.sharedModel.source!,
             workspace
           );
-          updateSource(cell.editor!, formatted);
+          if (cell.editor) {
+            updateSource(cell.editor, formatted);
+          } else {
+            cell.model.sharedModel.setSource(formatted);
+          }
         }
       }
     });
@@ -333,7 +337,11 @@ const plugin: JupyterFrontEndPlugin<void> = {
               cell.model.sharedModel.source!,
               workspace
             );
-            updateSource(cell.editor!, formatted);
+            if (cell.editor) {
+              updateSource(cell.editor, formatted);
+            } else {
+              cell.model.sharedModel.setSource(formatted);
+            }
           }
         }
       });
