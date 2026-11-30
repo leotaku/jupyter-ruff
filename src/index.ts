@@ -225,7 +225,11 @@ const plugin: JupyterFrontEndPlugin<void> = {
           }
 
           const formatted = isortAndFormat(cell.model.sharedModel.source!);
-          updateSource(cell.editor!, formatted);
+          if (cell.editor) {
+            updateSource(cell.editor, formatted);
+          } else {
+            cell.model.sharedModel.setSource(formatted);
+          }
         }
       }
     });
@@ -313,7 +317,11 @@ const plugin: JupyterFrontEndPlugin<void> = {
             }
 
             const formatted = isortAndFormat(cell.model.sharedModel.source!);
-            updateSource(cell.editor!, formatted);
+            if (cell.editor) {
+              updateSource(cell.editor, formatted);
+            } else {
+              cell.model.sharedModel.setSource(formatted);
+            }
           }
         }
       });
