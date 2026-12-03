@@ -316,9 +316,19 @@ const plugin: JupyterFrontEndPlugin<void> = {
       }
     );
 
+    let isExplicitlySaving = false;
+    app.commands.commandExecuted.connect(async (_, { id, result }) => {
+      if (!['docmanager:save', 'docmanager:save-all'].includes(id)) {
+        return;
+      }
+      isExplicitlySaving = true;
+      await result;
+      isExplicitlySaving = false;
+    });
+
     notebooks.currentChanged.connect(async (_, panel) => {
       panel?.context.saveState.connect(async (_, state) => {
-        if (state !== 'started') {
+        if (state !== 'started' || !isExplicitlySaving) {
           return;
         }
 
@@ -348,7 +358,7 @@ const plugin: JupyterFrontEndPlugin<void> = {
     });
     editors.currentChanged.connect(async (_, widget) => {
       widget?.context.saveState.connect(async (_, state) => {
-        if (state !== 'started') {
+        if (state !== 'started' || !isExplicitlySaving) {
           return;
         }
 
