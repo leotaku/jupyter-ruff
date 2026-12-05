@@ -2,12 +2,19 @@
 
 <!-- <START NEW CHANGELOG ENTRY> -->
 
+## 0.3.2
+
+- Improved cursor alignment performance using line-based diff.
+- Fixed "Format on Save" mode also triggering formatting on autosave events.
+- Fixed potential race and use-after-free bug caused by Workspace handling.
+- Increased minimum supported Python version for building the extension to 3.11.
+
+<!-- <END NEW CHANGELOG ENTRY> -->
+
 ## 0.3.1
 
 - Added support for include, exclude and related settings.
 - Disabled unwanted scroll when updating cursor position.
-
-<!-- <END NEW CHANGELOG ENTRY> -->
 
 ## 0.3.0
 
