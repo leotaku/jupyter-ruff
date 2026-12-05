@@ -4,8 +4,8 @@
 
 ## 0.3.1
 
-- Added support for include, exclude and related settings
-- Disabled unwanted scroll when updating cursor position
+- Added support for include, exclude and related settings.
+- Disabled unwanted scroll when updating cursor position.
 
 <!-- <END NEW CHANGELOG ENTRY> -->
 
